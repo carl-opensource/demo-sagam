@@ -60,7 +60,7 @@ h1,h2,h3{font-weight:500;letter-spacing:-.035em;line-height:1.03}
 .mm .x{align-self:flex-end;width:44px;height:44px;font-size:28px}
 
 /* hero showroom */
-.hero{position:relative;height:100vh;min-height:700px;background:radial-gradient(70% 60% at 50% 42%,#26282d 0%,#0e0f11 62%,#0a0b0c 100%);color:#fff;overflow:hidden}
+.hero{position:relative;height:calc(100vh - 31px);min-height:640px;background:radial-gradient(70% 60% at 50% 42%,#26282d 0%,#0e0f11 62%,#0a0b0c 100%);color:#fff;overflow:hidden}
 .bign{position:absolute;left:0;right:0;top:34%;text-align:center;font-size:clamp(90px,15vw,250px);font-weight:600;letter-spacing:-.06em;line-height:.85;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.13);white-space:nowrap;pointer-events:none;transition:opacity .45s,transform .7s cubic-bezier(.2,.8,.1,1)}
 .bign.out{opacity:0;transform:translateX(-4%)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -439,7 +439,7 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;let off=0,lt=performance.now()
 function frame(){const now=performance.now(),t=(now-T0)/1000,dt=Math.min((now-lt)/1000,.05);lt=now;
  const intro=reduce?1:Math.min(1,t/2.2),ei=1-Math.pow(1-intro,3);
  warp=Math.max(0,warp-dt*1.1);const speed=(reduce?0:.35)+warp*9;off=(off+dt*speed)%PD;
- frames.forEach((g,i)=>{const z=-1.5-i*PD+off;g.position.z=z;const f=1-Math.min(1,Math.abs(z+1.5)/(PN*PD));g.userData.m.opacity=(.06+.5*Math.pow(f,1.6))*ei*(z>-1.2?Math.max(0,1-(z+1.2)*1.2):1)});
+ frames.forEach((g,i)=>{const z=-1.5-i*PD+off;g.position.z=z;const f=1-Math.min(1,Math.abs(z+1.5)/(PN*PD));g.userData.m.opacity=(.05+.42*Math.pow(f,1.6))*ei*Math.min(1,Math.max(0,(-z-1.5)/5))});
  if(trans){const k=Math.min(1,(now-trans.t0)/1000/(reduce?.01:.95)),e=ease(k);cur.position.x=-12*e;nxt.position.x=12*(1-e);
   const st=1+Math.sin(k*Math.PI)*.06;cur.scale.x=Math.abs(cur.scale.x)/ (cur.userData.st||1)*st;cur.userData.st=st;nxt.scale.x=Math.abs(nxt.scale.x)/(nxt.userData.st||1)*st;nxt.userData.st=st;
   if(k>=1){cur.visible=false;cur.scale.x/=cur.userData.st;cur.userData.st=1;nxt.scale.x/=nxt.userData.st;nxt.userData.st=1;[cur,nxt]=[nxt,cur];trans=null}}
